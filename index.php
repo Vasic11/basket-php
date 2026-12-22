@@ -21,6 +21,7 @@ $players = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <body>
   <h1>Igrači</h1>
   <p><a href="add.php">Dodaj igrača</a></p>
+  <p><a href="teams.php">Timovi</a></p>
 
   <form method="get">
     <input name="search" value="<?= htmlspecialchars($search) ?>" placeholder="Ime ili tim">
