@@ -2,8 +2,13 @@
 require 'db.php';
 
 $search = trim($_GET['search'] ?? '');
-$stmt = $db->prepare('SELECT * FROM players WHERE name LIKE ? OR team LIKE ? ORDER BY points DESC');
-$stmt->execute(["%$search%", "%$search%"]);
+$stmt = $db->prepare('
+    SELECT players.id, players.name, players.points, teams.name AS team
+    FROM players
+    JOIN teams ON players.team_id = teams.id
+    WHERE players.name LIKE ? OR teams.name LIKE ?
+    ORDER BY players.points DESC
+');$stmt->execute(["%$search%", "%$search%"]);
 $players = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
