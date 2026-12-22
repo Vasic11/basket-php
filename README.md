@@ -3,7 +3,7 @@
 A small PHP and MySQL web app for managing basketball players and teams.
 I built it to learn PHP, with guidance from an AI assistant.
 
-![Screenshot](Screenshot 2026-12-22 142625.png)
+![Screenshot](screenshot.png)
 
 ## Features
 - Add, edit, delete and list players
